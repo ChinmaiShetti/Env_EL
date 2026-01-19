@@ -1,0 +1,88 @@
+┌─────────────────────────────────────────────────────────────┐
+│  ESP8266 ENVIRONMENT MONITOR - QUICK REFERENCE              │
+└─────────────────────────────────────────────────────────────┘
+
+▶ QUICK START
+  1. Connect ESP8266 to USB (confirm COM7 in Arduino IDE)
+  2. Double-click:  start.bat
+  3. Open browser: http://localhost:5173
+
+▶ MANUAL START
+  Terminal 1:  python server.py
+  Terminal 2:  npm run dev
+
+▶ SENSOR PINS
+  PIR (Motion)     → D5 (GPIO 14)
+  LDR (Light)      → D6 (GPIO 12)
+  DHT22 (Temp/Hum) → D7 (GPIO 13)
+  MQ2 (Smoke/Gas)  → D1 (GPIO 5)
+
+▶ SERIAL FORMAT (9600 baud)
+  Motion: YES | Light: BRIGHT | Temp: 24.5 C | Humidity: 65.0 % | Smoke: SAFE
+
+▶ API ENDPOINT
+  GET http://localhost:5000/api/latest
+  
+  Response:
+  {
+    "motion": true,
+    "light": true,
+    "temperature": 24.5,
+    "humidity": 65.0,
+    "gasLevel": 120,
+    "smokeDetected": false,
+    "lastUpdated": 1737285836.5
+  }
+
+▶ TROUBLESHOOTING
+
+  ❌ "COM7 not found"
+     ✓ Check Arduino IDE → Tools → Port
+     ✓ Close Arduino Serial Monitor
+     ✓ Set correct port: set SERIAL_PORT=COM3
+
+  ❌ Stale/old data
+     ✓ Refresh browser
+     ✓ Check Flask terminal for errors
+     ✓ Verify ESP8266 is powered
+
+  ❌ "Module not found"
+     ✓ pip install flask pyserial
+     ✓ npm install
+
+  ❌ CORS errors
+     ✓ Verify Flask on port 5000
+     ✓ Check browser console
+
+▶ CHANGE COM PORT
+  Windows:     set SERIAL_PORT=COM3
+  PowerShell:  $env:SERIAL_PORT="COM3"
+  Linux/Mac:   export SERIAL_PORT=/dev/ttyUSB0
+
+▶ STATUS COLORS
+  🟢 Green  - Normal
+  🟡 Yellow - Warning (Temp>30°C, Humidity>70%, Gas>200 PPM)
+  🔴 Red    - Alert (Smoke detected, Gas>300 PPM)
+
+▶ FILES OVERVIEW
+  server.py         - Flask backend (reads COM7, serves API)
+  src/App.tsx       - React app entry with landing page
+  src/components/
+    └─ Dashboard.tsx  - Main dashboard with sensor cards
+    └─ SensorCard.tsx - Individual sensor display component
+  start.bat         - Automatic startup script
+  esp8266_monitor.ino - Arduino code with wiring guide
+
+▶ DEPENDENCIES
+  Backend:  flask, pyserial
+  Frontend: React (Vite), Tailwind CSS, Lucide icons
+
+▶ FIGMA DESIGN
+  ✓ Preserved exactly - no visual changes
+  ✓ Minimalist black/white aesthetic
+  ✓ Space Grotesk font
+  ✓ Responsive grid layout
+
+▶ SUPPORT
+  📖 Full docs: README.md
+  🔍 Detailed walkthrough: See artifacts folder
