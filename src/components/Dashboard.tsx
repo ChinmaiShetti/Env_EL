@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { SensorCard } from './SensorCard';
-import { Activity, Sun, Thermometer, Droplets, Wind, ArrowLeft } from 'lucide-react';
+import { Activity, Sun, Thermometer, Droplets, Wind, ArrowLeft, BarChart3 } from 'lucide-react';
 
 interface SensorData {
   motion: boolean;
@@ -13,9 +13,10 @@ interface SensorData {
 
 interface DashboardProps {
   onBack: () => void;
+  onViewCarbon: () => void;
 }
 
-export function Dashboard({ onBack }: DashboardProps) {
+export function Dashboard({ onBack, onViewCarbon }: DashboardProps) {
   const [sensorData, setSensorData] = useState<SensorData>({
     motion: false,
     light: true,
@@ -108,10 +109,21 @@ export function Dashboard({ onBack }: DashboardProps) {
             <ArrowLeft className="w-5 h-5" />
             BACK
           </button>
-          <h1 className="text-5xl md:text-6xl font-black tracking-tight mb-3" style={{ fontFamily: 'Space Grotesk, Inter, sans-serif' }}>
-            SMART ENVIRONMENT MONITOR
-          </h1>
-          <p className="text-xl text-gray-500 font-bold">WIRED IoT DASHBOARD</p>
+          <div className="flex items-start justify-between">
+            <div>
+              <h1 className="text-5xl md:text-6xl font-black tracking-tight mb-3" style={{ fontFamily: 'Space Grotesk, Inter, sans-serif' }}>
+                SMART ENVIRONMENT MONITOR
+              </h1>
+              <p className="text-xl text-gray-500 font-bold">WIRED IoT DASHBOARD</p>
+            </div>
+            <button
+              onClick={onViewCarbon}
+              className="flex items-center gap-2 px-8 py-4 border-2 border-black bg-black text-white hover:bg-white hover:text-black transition-all font-bold"
+            >
+              <BarChart3 className="w-5 h-5" />
+              CARBON ANALYTICS
+            </button>
+          </div>
         </div>
       </header>
 
@@ -124,28 +136,28 @@ export function Dashboard({ onBack }: DashboardProps) {
             value={getMotionStatus().value}
             status={getMotionStatus().status as 'normal' | 'warning' | 'alert'}
           />
-          
+
           <SensorCard
             icon={<Sun className="w-10 h-10" />}
             label="Light Condition"
             value={getLightStatus().value}
             status={getLightStatus().status as 'normal' | 'warning' | 'alert'}
           />
-          
+
           <SensorCard
             icon={<Thermometer className="w-10 h-10" />}
             label="Temperature"
             value={getTemperatureStatus().value}
             status={getTemperatureStatus().status as 'normal' | 'warning' | 'alert'}
           />
-          
+
           <SensorCard
             icon={<Droplets className="w-10 h-10" />}
             label="Humidity"
             value={getHumidityStatus().value}
             status={getHumidityStatus().status as 'normal' | 'warning' | 'alert'}
           />
-          
+
           <SensorCard
             icon={<Wind className="w-10 h-10" />}
             label="Gas / Smoke Level"
